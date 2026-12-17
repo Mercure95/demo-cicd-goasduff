@@ -20,10 +20,6 @@ public final class App {
 
   private static final Logger LOG = LogManager.getLogger(App.class);
   private static final int DEFAULT_PORT = 8080;
-
-  static boolean sameText(String first, String second) {
-    return first == second;
-  }
   
   private App() {}
 

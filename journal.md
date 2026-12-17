@@ -13,3 +13,6 @@
 
 Prédiction - build 25 réussira. build 21 échouera, car JDK 21 ne peut pas cibler Java 25.
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
+
+Prédiction étape 4 :
+Le build 25 sera en vert, par contre le chemin ne corespondera à aucun fichier et demo-cicd-jar ne sera pas publié

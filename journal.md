@@ -16,3 +16,5 @@ Prédiction - build 25 réussira. build 21 échouera, car JDK 21 ne peut pas cib
 
 Prédiction étape 4 :
 Le build 25 sera en vert, par contre le chemin ne corespondera à aucun fichier et demo-cicd-jar ne sera pas publié
+
+Warning: No files were found with the provided path: dossier-inexistant/*.jar. No artifacts will be uploaded.

@@ -21,7 +21,10 @@ jobs:
 
       - uses: docker/build-push-action@v7
         with:
+
           context: .
           push: false
           load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           tags: ${{ env.IMAGE }}:ci

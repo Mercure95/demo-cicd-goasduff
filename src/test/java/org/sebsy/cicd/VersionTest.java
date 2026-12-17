@@ -1,14 +1,26 @@
 package org.sebsy.cicd;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Arrange / Act / Assert, one behaviour per test — the shape the labs extend. */
+/**
+ * Arrange / Act / Assert, one behaviour per test — the shape the labs extend.
+ */
 class VersionTest {
+  @Test
+  void nextMajorIncrementsMajorAndResetsMinorAndPatch() {
+    // Arrange
+    Version version = Version.parse("1.4.2");
+    Version expected = Version.parse("2.0.0");
+
+    // Act
+    Version actual = version.nextMajor();
+
+    // Assert
+    assertEquals(0, actual.compareTo(expected));
+  }
 
   @Test
   @DisplayName("parse reads MAJOR.MINOR.PATCH")
@@ -38,5 +50,22 @@ class VersionTest {
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+  }
+
+  @Test
+  void parse_accepts_zero_version() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(0, version.major());
+    assertEquals(0, version.minor());
+    assertEquals(0, version.patch());
+  }
+
+  @Test
+  void major_takes_precedence_over_minor_and_patch() {
+    Version newer = Version.parse("2.0.0");
+    Version older = Version.parse("1.99.99");
+
+    assertTrue(newer.compareTo(older) > 0);
   }
 }

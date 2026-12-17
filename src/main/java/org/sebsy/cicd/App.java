@@ -1,12 +1,14 @@
 package org.sebsy.cicd;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
 
 /**
  * The demo service: two endpoints, no framework, one logging dependency.
@@ -19,6 +21,10 @@ public final class App {
   private static final Logger LOG = LogManager.getLogger(App.class);
   private static final int DEFAULT_PORT = 8080;
 
+  static boolean sameText(String first, String second) {
+    return first == second;
+  }
+  
   private App() {}
 
   public static void main(String[] args) throws IOException {

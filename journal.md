@@ -33,3 +33,6 @@ verdict final apres étape 9 :
 [ERROR] Medium: Comparison of String parameter using == or != in org.sebsy.cicd.App.sameText(String, String) [org.sebsy.cicd.App] At App.java:[line 25] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 
 SpotBugs dit que == compare les références des chaînes, alors que sameText doit comparer le contenu
+
+étape 18:
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.79, but expected minimum is 0.80

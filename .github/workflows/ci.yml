@@ -6,7 +6,8 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+    contents: read
+    checks: write
 
 jobs:
   build:
@@ -24,6 +25,12 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: maven
       - run: mvn -B verify
+      - uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a
+        if: always()
+        with:
+          name: Tests (JDK ${{ matrix.java }})
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
       - if: matrix.java == '25'
         uses: actions/upload-artifact@v7
         with:

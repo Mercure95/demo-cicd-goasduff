@@ -68,4 +68,12 @@ class VersionTest {
 
     assertTrue(newer.compareTo(older) > 0);
   }
+  @Test
+  void next_patch_increments_the_patch() {
+      Version version = Version.parse("1.4.2");
+
+      Version next = version.nextPatch();
+
+      assertEquals("1.4.3", next.toString());
+  }
 }

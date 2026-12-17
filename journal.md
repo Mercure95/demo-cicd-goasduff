@@ -18,3 +18,12 @@ Prédiction étape 4 :
 Le build 25 sera en vert, par contre le chemin ne corespondera à aucun fichier et demo-cicd-jar ne sera pas publié
 
 Warning: No files were found with the provided path: dossier-inexistant/*.jar. No artifacts will be uploaded.
+
+## TP 08
+
+Prédiction étape 7 : le build échouera au seuil de 80 %, car aucun des tests n’appelle nextPatch()
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.79, but expected minimum is 0.80
+
+verdict final apres étape 9 :
+
+[INFO] All coverage checks have been met.

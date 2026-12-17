@@ -27,3 +27,9 @@ Prédiction étape 7 : le build échouera au seuil de 80 %, car aucun des tests 
 verdict final apres étape 9 :
 
 [INFO] All coverage checks have been met.
+
+étape 12 :
+
+[ERROR] Medium: Comparison of String parameter using == or != in org.sebsy.cicd.App.sameText(String, String) [org.sebsy.cicd.App] At App.java:[line 25] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+
+SpotBugs dit que == compare les références des chaînes, alors que sameText doit comparer le contenu

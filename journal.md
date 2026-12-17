@@ -36,3 +36,15 @@ SpotBugs dit que == compare les références des chaînes, alors que sameText do
 
 étape 18:
 [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.79, but expected minimum is 0.80
+
+## TP 09
+Prédiction étape 4 : COPY pom.xml va perdre son cache car pom.xml aura changé
+résultat :
+#9 [build 2/6] WORKDIR /app
+#9 CACHED
+#10 [build 3/6] COPY pom.xml .
+#10 DONE 0.0s
+#11 [build 4/6] RUN mvn -B dependency:go-offline
+#12 [build 5/6] COPY src ./src
+#12 DONE 0.1s
+#13 [build 6/6] RUN mvn -B clean package -DskipTests

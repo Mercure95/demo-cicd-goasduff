@@ -1,5 +1,6 @@
 [![CI](https://github.com/Mercure95/demo-cicd-goasduff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mercure95/demo-cicd-goasduff/actions/workflows/ci.yml)
 
+Jar dispo dans l'onglet Actions
 
 # demo-cicd — projet de départ du module CI/CD
 

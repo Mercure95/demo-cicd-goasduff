@@ -13,7 +13,7 @@ class VersionTest {
   void nextMajorIncrementsMajorAndResetsMinorAndPatch() {
     // Arrange
     Version version = Version.parse("1.4.2");
-    Version expected = Version.parse("99.0.0");
+    Version expected = Version.parse("2.0.0");
 
     // Act
     Version actual = version.nextMajor();
